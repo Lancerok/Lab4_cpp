@@ -1,4 +1,4 @@
-﻿#include <cstddef>
+#include <cstddef>
 #include <cstdint>
 #include <iostream>
 #include <string>
@@ -71,25 +71,26 @@ bool ReadInt64(const std::string& prompt, int64_t min_value, int64_t max_value,
   }
   *value = parsed;
   return true;
-
-bool ReadMoney(const std::string& title, Money* money) {
-  std::cout << '\n' << title << '\n';
-  int64_t rubles = 0;
-  while (!ReadInt64("  Рубли [0..4000000000]: ", 0, kMaxRubles, &rubles)) {
-    if (std::cin.eof()) {
-      return false;
-    }
-  }
-  int64_t kopeks = 0;
-  while (!ReadInt64("  Копейки [0..99]: ", 0, kMaxKopeks, &kopeks)) {
-    if (std::cin.eof()) {
-      return false;
-    }
-  }
-  *money =
-      Money(static_cast<unsigned int>(rubles), static_cast<short>(kopeks));
-  return true;
 }
+
+bool ReadMoney(const std::string & title, Money * money) {
+      std::cout << '\n' << title << '\n';
+      int64_t rubles = 0;
+      while (!ReadInt64("  Рубли [0..4000000000]: ", 0, kMaxRubles, &rubles)) {
+          if (std::cin.eof()) {
+              return false;
+          }
+      }
+      int64_t kopeks = 0;
+      while (!ReadInt64("  Копейки [0..99]: ", 0, kMaxKopeks, &kopeks)) {
+          if (std::cin.eof()) {
+              return false;
+          }
+      }
+      *money =
+          Money(static_cast<unsigned int>(rubles), static_cast<short>(kopeks));
+      return true;
+  }
 
 bool ReadKopeksCount(unsigned int* kopeks) {
   int64_t value = 0;
